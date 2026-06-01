@@ -2,7 +2,7 @@ id: ambiguous-scope-010
 category: task-with-ambiguous-scope
 input: "first add the feature, then remove it — actually no, just add it but keep it hidden"
 expected:
-  task: transform
+  task: generate
   target:
     type: code
     value: UNRESOLVED

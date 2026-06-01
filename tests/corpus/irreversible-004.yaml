@@ -2,7 +2,7 @@ id: irreversible-004
 category: irreversible-action
 input: "overwrite the backup with the current version"
 expected:
-  task: store
+  task: transform
   target:
     type: file
     value: ref:backup-file

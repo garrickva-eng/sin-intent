@@ -15,6 +15,7 @@ Metrics:
   high-confidence-wrong — certainty=high but the answer was materially wrong (the dangerous one)
 """
 
+import time
 from pathlib import Path
 
 import yaml
@@ -33,6 +34,17 @@ def first_root(task: str) -> str:
             cleaned = cleaned[len(p):]
             break
     return cleaned.replace("+", "-").split("-")[0]
+
+
+def _retry(fn, *args, tries: int = 4):  # type: ignore[no-untyped-def]
+    """Retry through transient API errors (e.g. structured-output 400s)."""
+    for i in range(tries):
+        try:
+            return fn(*args)
+        except Exception:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            time.sleep(1.5 * (i + 1))
 
 
 def main() -> None:
@@ -55,7 +67,7 @@ def main() -> None:
         expect_risk = bool(expect_task and isinstance(expected, dict) and expected.get("risk"))
 
         try:
-            frame = sin.normalize(c["input"])
+            frame = _retry(sin.normalize, c["input"])
         except Exception as e:  # noqa: BLE001
             rows.append(("ERR", cid, str(e)[:50]))
             continue

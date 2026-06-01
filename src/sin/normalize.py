@@ -255,6 +255,8 @@ NEVER echo the user's raw verb if it is not one of the roots — map it to the n
   "run" / "execute" / "launch" / "start" / "trigger"                      -> execute
   "print" / "output to console" / "render"                                -> execute
   "improve" / "enhance" / "make better" (quality transform)               -> transform
+  "overwrite" / "replace ... with" / "clobber" (replace an artefact)      -> transform
+  "add" / "implement" / "introduce" / "build" / "insert" (new feature)    -> generate
   "clean up" (a database, a collection, a list of records)                -> organize
 If genuinely none fit, choose the closest root and set certainty to "low".
 IMPORTANT: the `task` field must always be a valid predicate root or compound.
