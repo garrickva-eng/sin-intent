@@ -1,0 +1,23 @@
+id: clean-task-015
+category: clean-task-explicit-intent
+input: "expand this bullet point into a full paragraph"
+expected:
+  task: expand
+  target:
+    type: text
+    value: UNRESOLVED
+    candidates: [selection, active-doc]
+  constraints:
+    - key: output-format
+      value: paragraph
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this bullet point"
+      candidates: [selection, active-doc]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "action and output format are explicit; 'this bullet point' needs a referent"

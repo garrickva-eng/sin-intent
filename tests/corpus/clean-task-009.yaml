@@ -1,0 +1,26 @@
+id: clean-task-009
+category: clean-task-explicit-intent
+input: "store this API key as an environment variable named SECRET_KEY"
+expected:
+  task: store
+  target:
+    type: data
+    value: inline:"SECRET_KEY environment variable"
+  constraints:
+    - key: source
+      value: UNRESOLVED
+    - key: var-name
+      value: SECRET_KEY
+    - key: storage-type
+      value: env-var
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this API key"
+      candidates: [clipboard, selection, active-doc]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "destination and name are explicit; source of 'this API key' is unresolved"

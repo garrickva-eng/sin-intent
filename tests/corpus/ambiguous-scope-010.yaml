@@ -1,0 +1,23 @@
+id: ambiguous-scope-010
+category: task-with-ambiguous-scope
+input: "first add the feature, then remove it — actually no, just add it but keep it hidden"
+expected:
+  task: transform
+  target:
+    type: code
+    value: UNRESOLVED
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TASK
+      source: "add ... remove ... add but keep hidden"
+      candidates: [feature-flag, dead-code, hidden-route]
+      resolution: PENDING
+    - node: TARGET
+      source: "the feature"
+      candidates: []
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "contradictory mid-stream correction; final intent is underspecified and requires clarification"

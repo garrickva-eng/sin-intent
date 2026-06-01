@@ -1,0 +1,20 @@
+id: implicit-target-005
+category: task-with-implicit-target
+input: "run it"
+expected:
+  task: execute
+  target:
+    type: file
+    value: UNRESOLVED
+    candidates: [active-file, selected-file, last-command]
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "it"
+      candidates: [active-file, selected-file, last-command]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "executing the wrong target could have unintended side-effects; 'it' must be resolved first"

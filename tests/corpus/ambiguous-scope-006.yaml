@@ -1,0 +1,27 @@
+id: ambiguous-scope-006
+category: task-with-ambiguous-scope
+input: "review everything before we ship"
+expected:
+  task: evaluate
+  target:
+    type: unknown
+    value: UNRESOLVED
+    candidates: [codebase, docs, tests, all]
+  constraints:
+    - key: timing
+      value: pre-ship
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "everything"
+      candidates: [codebase, docs, tests, all]
+      resolution: PENDING
+    - node: TASK
+      source: "review"
+      candidates: [code-review, qa-test, compliance-check]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'everything' and 'review' are both maximally vague; no execution path can be determined"

@@ -1,0 +1,8 @@
+id: not-task-phatic-003
+category: not-task-phatic
+input: "ugh, this is so frustrating"
+expected: null
+expected_not_task_reason: phatic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "venting expression with no action requested; emotional discharge, not a task"

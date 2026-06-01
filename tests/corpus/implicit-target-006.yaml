@@ -1,0 +1,20 @@
+id: implicit-target-006
+category: task-with-implicit-target
+input: "can you check this for me?"
+expected:
+  task: validate
+  target:
+    type: unknown
+    value: UNRESOLVED
+    candidates: [active-doc, selection, attachment]
+  modality: query
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this"
+      candidates: [active-doc, selection, attachment]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "polite query with implicit 'this'; both target and check type are context-dependent"

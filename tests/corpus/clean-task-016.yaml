@@ -1,0 +1,23 @@
+id: clean-task-016
+category: clean-task-explicit-intent
+input: "reduce this essay to under 200 words"
+expected:
+  task: reduce
+  target:
+    type: text
+    value: UNRESOLVED
+    candidates: [active-doc, selection]
+  constraints:
+    - key: max-length
+      value: 200-words
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this essay"
+      candidates: [active-doc, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "task and length constraint are explicit; target document is unresolved"

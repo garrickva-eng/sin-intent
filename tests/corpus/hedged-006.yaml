@@ -1,0 +1,19 @@
+id: hedged-006
+category: task-with-hedging
+input: "maybe we should update the README at some point when you have time"
+expected:
+  task: edit
+  target:
+    type: file
+    value: inline:README
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TASK
+      source: "update"
+      candidates: [add-section, fix-errors, full-rewrite, sync-with-code]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "target is clear (README) but update scope is undefined; 'maybe' and 'at some point' also defer commitment"

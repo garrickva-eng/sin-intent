@@ -1,0 +1,20 @@
+id: compound-007
+category: compound-task
+input: "analyze the error logs, identify the root cause, and suggest a fix"
+expected:
+  task: analyze-infer-generate
+  target:
+    type: log
+    value: UNRESOLVED
+    candidates: [recent-error-logs, all-logs]
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the error logs"
+      candidates: [recent-error-logs, all-logs]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "three-step diagnosis pipeline is clear; log source and time range need to be specified"

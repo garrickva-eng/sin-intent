@@ -1,0 +1,27 @@
+id: clean-task-014
+category: clean-task-explicit-intent
+input: "analyze sales trends for the past 6 months and identify the top 3 performing regions"
+expected:
+  task: analyze
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [sales-dataset]
+  constraints:
+    - key: window
+      value: 6-months
+    - key: output
+      value: top-3-regions
+    - key: dimension
+      value: sales-trend
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "sales trends for the past 6 months"
+      candidates: [sales-dataset]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "task parameters are fully specified; the sales dataset is implied but not named"

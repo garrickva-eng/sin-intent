@@ -1,0 +1,27 @@
+id: clean-task-012
+category: clean-task-explicit-intent
+input: "predict next quarter's churn rate based on the last 12 months of retention data"
+expected:
+  task: predict
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [retention-dataset]
+  constraints:
+    - key: metric
+      value: churn-rate
+    - key: horizon
+      value: next-quarter
+    - key: training-window
+      value: 12-months
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the last 12 months of retention data"
+      candidates: [retention-dataset]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "task parameters are explicit; the data source is referenced but not resolved"

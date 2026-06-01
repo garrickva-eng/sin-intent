@@ -1,0 +1,25 @@
+id: implicit-target-009
+category: task-with-implicit-target
+input: "archive the old ones"
+expected:
+  task: store
+  target:
+    type: file
+    value: UNRESOLVED
+    candidates: []
+  constraints:
+    - key: action
+      value: archive
+    - key: filter
+      value: old
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the old ones"
+      candidates: []
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'old ones' is a relative reference with no collection to filter against; cannot resolve without context"

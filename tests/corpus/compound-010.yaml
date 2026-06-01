@@ -1,0 +1,23 @@
+id: compound-010
+category: compound-task
+input: "validate the form inputs, sanitize them, and then save the result to the database"
+expected:
+  task: validate-transform-store
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [active-form, request-body]
+  constraints:
+    - key: destination
+      value: database
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the form inputs"
+      candidates: [active-form, request-body]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "sequential pipeline is unambiguous; which form's inputs must be resolved before validation begins"

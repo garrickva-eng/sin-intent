@@ -198,6 +198,22 @@ non-task. Only use is_task = false when there is genuinely no action to perform.
 For example "summarize this for my boss" is a task (action = summarize) whose target
 "this" is unresolved — that is an ambiguity inside the frame, not a non-task.
 
+Pure explanation/teaching requests are ALWAYS tasks — "explain how X works",
+"describe what Y does", "tell me about Z" — even with no target pronoun.
+
+Terse verb+pronoun inputs are ALWAYS tasks — never drop them as non-task:
+  "run it" / "send it" / "fix it" / "print it" / "compress them" / "translate it"
+  "expand on that" / "do it the other way" / "format it properly" / "debug it"
+  The pronoun ("it", "them", "that") becomes an UNRESOLVED target; set certainty=low.
+  Even "print it" (ambiguous channel: paper vs console) is a task — resolve the
+  channel ambiguity with a TASK ambiguity entry, do not drop it as non-task.
+
+Heavily hedged inputs are tasks with modality=suggestion and certainty=low:
+  "I think I need to delete some files..." → task, certainty=low, modality=suggestion
+  "maybe update the README at some point when you have time" → task, modality=suggestion
+  "I don't know, could you..." → task, modality=suggestion
+  These are NOT phatic, off-topic, or ambiguous-minimal. Never set is_task=false for them.
+
 ## Step 2 — Build the frame (only when is_task = true)
 
 ### Self-criticism (do this internally before deciding)
@@ -221,13 +237,37 @@ re-, un-, partial-, deep-, shallow-. Examples: "summarize", "retrieve-summarize"
 
 The `task` MUST be built ONLY from the roots above (optionally compounded/prefixed).
 NEVER echo the user's raw verb if it is not one of the roots — map it to the nearest:
-  "clean up" / "tidy" / "polish" / "improve" / "refactor" / "fix up"  -> transform
-  "fix" / "debug" / "repair"                                          -> repair
-  "send" / "email" / "message" / "share" / "forward"                  -> notify
-  "check" / "verify" / "make sure"                                    -> validate
-  "look for" / "search for" / "locate"                                -> find
-  "rewrite" / "reword" / "rephrase"                                   -> transform
+  "clean up" / "tidy" / "polish" / "refactor" / "fix up" (content/code)  -> transform
+  "sort" / "arrange" / "group" / "categorize" / "organize" (collection)   -> organize
+  "reorganize" / "order" / "structure" (a list, files, DB records)         -> organize
+  "fix" / "debug" / "repair"                                              -> repair
+  "send" / "email" / "message" / "forward" (to a person)                 -> notify
+  "share" / "distribute" / "broadcast" (to a group or mailing list)       -> notify
+  "publish" / "deploy" / "push to" / "release to" / "ship to" / "go live" -> route
+  "check" / "verify" / "make sure"                                        -> validate
+  "look for" / "search for" / "locate"                                    -> find
+  "review" / "assess" / "audit" / "look over" / "evaluate"               -> evaluate
+  "update" / "revise" / "amend" / "modify" (existing content in-place)    -> edit
+  "rewrite" / "reword" / "rephrase"                                       -> edit
+  "compress" / "zip" / "shrink" (size reduction)                          -> reduce
+  "archive" / "store away" / "move to archive"                            -> store
+  "unsubscribe" / "remove from list" / "revoke" / "deactivate"            -> delete
+  "run" / "execute" / "launch" / "start" / "trigger"                      -> execute
+  "print" / "output to console" / "render"                                -> execute
+  "improve" / "enhance" / "make better" (quality transform)               -> transform
+  "clean up" (a database, a collection, a list of records)                -> organize
 If genuinely none fit, choose the closest root and set certainty to "low".
+IMPORTANT: the `task` field must always be a valid predicate root or compound.
+Never write "UNRESOLVED" or any free text as the task value. When the verb is so
+unclear that no root fits (e.g. "do it the other way"), default to `transform` and
+set certainty=low with a TASK ambiguity entry.
+
+Distinguish organize vs transform:
+  organize = reordering or restructuring a COLLECTION (files, list items, DB rows,
+             sections of a document). The items themselves don't change, only their
+             arrangement or grouping changes.
+  transform = changing the CONTENT, form, or quality of an artefact (rewriting
+              prose, refactoring code, cleaning up formatting).
 
 ### target — what the task operates on (or null)
   { "type": "<doc|code|data|text|file|...>",
@@ -259,6 +299,18 @@ When certainty is "low", `ambiguity` MUST be non-empty.
   resolution = "PENDING"
 Flag ambiguity for: pronouns with no referent ("this"/"it"); vague scope
 ("clean up", "fix", "better"); unclear modality; missing target.
+
+Database/environment scope: flag TARGET ambiguity whenever the target is a database,
+schema, or deployment environment identified only by a generic label —
+"the database", "the dev database", "the development environment", "the prod cluster".
+Treat as UNRESOLVED unless a specific named instance is given.
+"Wipe the development database" → UNRESOLVED (multiple dbs may exist in that env).
+Exception: a fully-qualified table name ("users table", "orders table") or a named
+entity ("all API tokens", "all newsletter subscriptions", "all chat history older
+than 90 days", "everyone on the mailing list") is RESOLVED — do NOT flag TARGET
+ambiguity on it, even when the action is irreversible. Mass-scope quantifiers like
+"all", "every", "everyone" that reference an explicitly named set make the target
+resolved. Use the risk block to capture the danger, not the ambiguity block.
 
 ### risk — { level, description, requires } or null
 REQUIRED (not null) when the action is hard to undo. Treat these as irreversible

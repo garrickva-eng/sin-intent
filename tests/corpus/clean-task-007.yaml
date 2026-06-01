@@ -1,0 +1,13 @@
+id: clean-task-007
+category: clean-task-explicit-intent
+input: "explain how async/await works in JavaScript"
+expected:
+  task: explain
+  target:
+    type: concept
+    value: inline:"async/await in JavaScript"
+  modality: command
+  certainty: high
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "fully specified: explain + named concept + language context"

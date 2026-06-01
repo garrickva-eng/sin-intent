@@ -1,0 +1,20 @@
+id: clean-task-011
+category: clean-task-explicit-intent
+input: "merge the two markdown files into one"
+expected:
+  task: merge
+  target:
+    type: file
+    value: UNRESOLVED
+    candidates: [file-A, file-B]
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the two markdown files"
+      candidates: [file-A, file-B]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'the two markdown files' implies specific files but doesn't name them"

@@ -1,0 +1,25 @@
+id: clean-task-017
+category: clean-task-explicit-intent
+input: "split this configuration file into separate dev and prod versions"
+expected:
+  task: split
+  target:
+    type: file
+    value: UNRESOLVED
+    candidates: [active-file, selection]
+  constraints:
+    - key: output-count
+      value: 2
+    - key: environments
+      value: [dev, prod]
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this configuration file"
+      candidates: [active-file, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "split strategy is fully specified; target file needs identification"

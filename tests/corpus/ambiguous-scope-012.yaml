@@ -1,0 +1,24 @@
+id: ambiguous-scope-012
+category: task-with-ambiguous-scope
+input: "improve performance"
+expected:
+  task: transform
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [active-file, entire-codebase, specific-query]
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "performance"
+      candidates: [active-file, entire-codebase, specific-query]
+      resolution: PENDING
+    - node: TASK
+      source: "improve performance"
+      candidates: [caching, query-optimization, algorithm-change, profiling]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "no subject specified; 'improve performance' could mean anything from query tuning to architecture changes"

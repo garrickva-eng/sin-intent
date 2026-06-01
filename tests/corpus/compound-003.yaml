@@ -1,0 +1,20 @@
+id: compound-003
+category: compound-task
+input: "read the spec, generate unit tests for each requirement, and then run them"
+expected:
+  task: generate-execute
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [spec-file, requirements-doc]
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the spec"
+      candidates: [spec-file, requirements-doc]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "three-step pipeline is unambiguous in structure; 'the spec' needs to be identified before step one"

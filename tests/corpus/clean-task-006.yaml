@@ -1,0 +1,23 @@
+id: clean-task-006
+category: clean-task-explicit-intent
+input: "sort this list alphabetically"
+expected:
+  task: organize
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [active-doc, selection]
+  constraints:
+    - key: order
+      value: alphabetical
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this list"
+      candidates: [active-doc, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "action and constraint are fully specified; 'this list' has no clear referent"

@@ -1,0 +1,20 @@
+id: hedged-008
+category: task-with-hedging
+input: "it might be worth checking if the login still works after these changes"
+expected:
+  task: validate
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [login-flow, auth-module]
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the login"
+      candidates: [login-flow, auth-module]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'might be worth' expresses suggestion not command; 'the login' needs to map to a specific test or flow"

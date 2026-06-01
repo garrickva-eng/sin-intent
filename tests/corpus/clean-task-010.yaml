@@ -1,0 +1,23 @@
+id: clean-task-010
+category: clean-task-explicit-intent
+input: "classify these support tickets by urgency level"
+expected:
+  task: classify
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [active-doc, selection, queue]
+  constraints:
+    - key: dimension
+      value: urgency
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "these support tickets"
+      candidates: [active-doc, selection, queue]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "action and criterion are clear; 'these' needs a referent"

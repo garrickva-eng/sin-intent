@@ -1,0 +1,25 @@
+id: hedged-005
+category: task-with-hedging
+input: "sort of fix the spacing or whatever"
+expected:
+  task: transform
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [active-file, selection]
+  constraints:
+    - key: aspect
+      value: spacing
+    - key: degree
+      value: minimal
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the spacing"
+      candidates: [active-file, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'sort of' and 'or whatever' signal low user investment; target is still unresolved"

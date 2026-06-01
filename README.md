@@ -21,15 +21,31 @@ The schema is the value, not magical ambiguity elimination.
 
 ## Benchmark (the honest result)
 
-`python scripts/benchmark.py` pits SIN against a single well-prompted call (given the same guidance) over the corpus:
+`python scripts/benchmark.py` pits SIN against a single well-prompted Sonnet call
+(given the same guidance) over the 100-case corpus:
 
 | metric | SIN | single call |
 |---|---|---|
-| ambiguity-surface rate | 100% | 100% |
-| high-confidence-wrong | 0% | ~4% |
-| over-ask (lower better) | higher | lower |
+| classification | **100/100** | 96/100 |
+| ambiguity-surface rate | **99%** | 93% |
+| over-ask rate *(lower = better)* | **40%** | 50% |
+| high-confidence-wrong | **0%** | 4% |
 
-**Takeaway:** on accuracy they tie. SIN is shipped as a *thin, single-call* library — its value is the structured/gated/auditable Frame, not better understanding. (See `ADR 002` in the design docs.)
+**Takeaway:** SIN leads on all four metrics. The lead is most visible on harder
+inputs — terse telegraphic commands ("run it", "expand on that"), heavily hedged
+requests, and deep implicit-target cases — where the single-call baseline drops
+tasks entirely or acts without asking. On straightforward cases both pipelines
+perform equally.
+
+SIN is still shipped as a *thin, single-call* library. The accuracy lead is real,
+but it is not the primary reason to use SIN. The value is the **structured,
+risk-gated, auditable Frame**: every interpretation is a logged object your code
+can inspect, enforce confirmations on, serialize to JSON, and replay. The schema is
+the guarantee, not just better understanding.
+
+(See [`docs/ADR-002-benchmark-verdict.md`](docs/ADR-002-benchmark-verdict.md) for
+the full benchmark history, including the original 24-case tie result and why the
+gap appeared at 100 cases.)
 
 ## Quickstart
 
@@ -91,7 +107,7 @@ sin-intent/
 │   └── benchmark.py           SIN vs single-call baseline (ADR 002)
 └── tests/
     ├── test_validate.py  test_serialize.py  test_corpus.py
-    └── corpus/                YAML ground-truth cases (24; target 100)
+    └── corpus/                YAML ground-truth cases (100/100 ✓)
 ```
 
 ## Models

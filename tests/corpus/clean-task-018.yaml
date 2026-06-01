@@ -1,0 +1,18 @@
+id: clean-task-018
+category: clean-task-explicit-intent
+input: "repair the broken link on line 42 of index.html"
+expected:
+  task: repair
+  target:
+    type: file
+    value: ref:index.html
+  constraints:
+    - key: location
+      value: line-42
+    - key: aspect
+      value: broken-link
+  modality: command
+  certainty: high
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "file name, line number, and defect type are all explicit — fully resolvable"

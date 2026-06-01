@@ -1,0 +1,23 @@
+id: implicit-target-003
+category: task-with-implicit-target
+input: "send it"
+expected:
+  task: notify
+  target:
+    type: unknown
+    value: UNRESOLVED
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "it"
+      candidates: []
+      resolution: PENDING
+    - node: TASK
+      source: "send"
+      candidates: [email, message, file-transfer, publish]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'it' and the intended channel of 'send' are both unresolved; execution would be unsafe"

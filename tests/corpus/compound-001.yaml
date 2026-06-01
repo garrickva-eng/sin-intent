@@ -2,7 +2,7 @@ id: compound-001
 category: compound-task
 input: "find the contract and summarize the indemnification clauses"
 expected:
-  task: retrieve-summarize
+  task: find-summarize
   target:
     type: doc
     value: UNRESOLVED

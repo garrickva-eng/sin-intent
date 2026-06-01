@@ -1,0 +1,27 @@
+id: ambiguous-scope-009
+category: task-with-ambiguous-scope
+input: "make the code production-ready"
+expected:
+  task: transform
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [active-file, selection, entire-codebase]
+  constraints:
+    - key: quality
+      value: production
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the code"
+      candidates: [active-file, selection, entire-codebase]
+      resolution: PENDING
+    - node: TASK
+      source: "production-ready"
+      candidates: [error-handling, logging, tests, security, performance, all]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'production-ready' subsumes many distinct engineering practices; scope of target is also unresolved"

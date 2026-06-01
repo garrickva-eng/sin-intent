@@ -1,0 +1,8 @@
+id: not-task-phatic-002
+category: not-task-phatic
+input: "hello there!"
+expected: null
+expected_not_task_reason: phatic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "greeting with no task content; purely social"

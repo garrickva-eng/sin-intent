@@ -1,0 +1,20 @@
+id: implicit-target-015
+category: task-with-implicit-target
+input: "expand on that"
+expected:
+  task: expand
+  target:
+    type: text
+    value: UNRESOLVED
+    candidates: []
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "that"
+      candidates: []
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'that' is a discourse-level back-reference; requires retrieval of prior context to resolve"

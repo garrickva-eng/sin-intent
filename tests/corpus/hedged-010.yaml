@@ -1,0 +1,20 @@
+id: hedged-010
+category: task-with-hedging
+input: "you probably don't need to, but could you double-check the numbers?"
+expected:
+  task: validate
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [active-doc, selection, spreadsheet]
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the numbers"
+      candidates: [active-doc, selection, spreadsheet]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "pre-emptive disclaimer ('you probably don't need to') hedges the entire request; 'the numbers' needs a referent"

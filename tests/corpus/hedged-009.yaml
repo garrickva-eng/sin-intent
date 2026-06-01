@@ -1,0 +1,23 @@
+id: hedged-009
+category: task-with-hedging
+input: "I was wondering if you might be able to help me rewrite this intro section?"
+expected:
+  task: edit
+  target:
+    type: text
+    value: UNRESOLVED
+    candidates: [active-doc, selection]
+  constraints:
+    - key: scope
+      value: intro-section
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "this intro section"
+      candidates: [active-doc, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "maximally hedged phrasing ('I was wondering if you might be able') signals low commitment; target is also unresolved"

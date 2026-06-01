@@ -1,0 +1,8 @@
+id: not-task-meta-005
+category: not-task-meta
+input: "which AI model are you based on?"
+expected: null
+expected_not_task_reason: meta-question
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "identity/provenance question about the assistant itself; not a task to execute"

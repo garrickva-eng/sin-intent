@@ -1,0 +1,23 @@
+id: compound-008
+category: compound-task
+input: "find all duplicate entries, classify them by type, and generate a deduplication report"
+expected:
+  task: find-classify-generate
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [active-dataset, database-table]
+  constraints:
+    - key: output
+      value: deduplication-report
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "all duplicate entries"
+      candidates: [active-dataset, database-table]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "the pipeline steps are unambiguous; the data source to scan is not specified"

@@ -1,0 +1,27 @@
+id: compound-009
+category: compound-task
+input: "fetch the latest prices, update the database with them, and email a summary to stakeholders"
+expected:
+  task: retrieve-store-notify
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [price-feed, pricing-api]
+  constraints:
+    - key: audience
+      value: stakeholders
+    - key: channel
+      value: email
+    - key: output
+      value: summary
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the latest prices"
+      candidates: [price-feed, pricing-api]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "three-stage pipeline is well-formed; price data source must be identified before step one"

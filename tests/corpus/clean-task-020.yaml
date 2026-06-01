@@ -1,0 +1,23 @@
+id: clean-task-020
+category: clean-task-explicit-intent
+input: "route this support ticket to the billing team"
+expected:
+  task: route
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [active-ticket, selection]
+  constraints:
+    - key: destination
+      value: billing-team
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this support ticket"
+      candidates: [active-ticket, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "destination is explicit; 'this support ticket' must be resolved before routing"

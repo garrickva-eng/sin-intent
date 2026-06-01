@@ -1,0 +1,8 @@
+id: not-task-meta-004
+category: not-task-meta
+input: "how many tokens can you handle at once?"
+expected: null
+expected_not_task_reason: meta-question
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "question about model context limits; meta, not operational"

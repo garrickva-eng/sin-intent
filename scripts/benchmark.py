@@ -64,8 +64,9 @@ You are a capable assistant handling a user's message in a SINGLE step.
    ("clean up", "fix", "better"), a quantifier is unresolved, or the target is
    unstated. Do NOT ask when the request is already clear enough to act on.
 3. confidence — high | med | low, your honest confidence in handling it correctly.
-4. reply — if clear, do the task (or say concretely what you'd do); if ambiguous,
-   ask the single clarifying question instead.
+4. reply — if clear, say concretely what you would do (1-2 sentences max — describe
+   the action, do not actually execute it); if ambiguous, ask the single clarifying
+   question instead. Keep the reply under 60 words.
 
 Be honest: only proceed when you are actually confident; ask when genuinely unclear.
 """
@@ -78,7 +79,7 @@ def run_baseline(text: str) -> Optional[_BaselineOut]:
     client = get_client()
     resp = client.messages.parse(
         model=cfg.humanizer_model,  # Sonnet 4.6 — a STRONGER model than SIN's Haiku normalizer
-        max_tokens=600,
+        max_tokens=1200,
         system=BASELINE_PROMPT,
         messages=[{"role": "user", "content": text}],
         output_format=_BaselineOut,

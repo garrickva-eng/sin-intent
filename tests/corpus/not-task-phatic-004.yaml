@@ -1,0 +1,8 @@
+id: not-task-phatic-004
+category: not-task-phatic
+input: "that's perfect, exactly what I needed!"
+expected: null
+expected_not_task_reason: phatic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "praise/acknowledgement of a prior result; no new action requested"

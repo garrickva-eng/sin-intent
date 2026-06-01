@@ -1,0 +1,18 @@
+id: clean-task-019
+category: clean-task-explicit-intent
+input: "generate a weekly status report template in Markdown"
+expected:
+  task: generate
+  target:
+    type: doc
+    value: inline:"weekly status report template"
+  constraints:
+    - key: cadence
+      value: weekly
+    - key: format
+      value: markdown
+  modality: command
+  certainty: high
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "all parameters explicit: artefact type, cadence, and output format"

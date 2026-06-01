@@ -1,0 +1,20 @@
+id: ambiguous-scope-004
+category: task-with-ambiguous-scope
+input: "fix the bug"
+expected:
+  task: repair
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: []
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the bug"
+      candidates: []
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'the bug' implies a specific known issue but doesn't identify which one; context is missing"

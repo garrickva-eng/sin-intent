@@ -1,0 +1,24 @@
+id: ambiguous-scope-005
+category: task-with-ambiguous-scope
+input: "update the documentation"
+expected:
+  task: edit
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [README, API-docs, all-docs]
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the documentation"
+      candidates: [README, API-docs, all-docs]
+      resolution: PENDING
+    - node: TASK
+      source: "update"
+      candidates: [add-section, correct-errors, full-rewrite, sync-with-code]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "which doc and what kind of update are both underdefined"

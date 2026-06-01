@@ -1,0 +1,20 @@
+id: implicit-target-014
+category: task-with-implicit-target
+input: "compress them"
+expected:
+  task: reduce
+  target:
+    type: file
+    value: UNRESOLVED
+    candidates: []
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "them"
+      candidates: []
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'them' is a plural back-reference with no antecedent in the input; cannot determine which files to compress"

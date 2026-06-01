@@ -1,0 +1,24 @@
+id: ambiguous-scope-014
+category: task-with-ambiguous-scope
+input: "refactor this"
+expected:
+  task: transform
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [active-file, selection]
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "this"
+      candidates: [active-file, selection]
+      resolution: PENDING
+    - node: TASK
+      source: "refactor"
+      candidates: [extract-function, rename, restructure, decompose-class]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'this' is unresolved and 'refactor' encompasses many distinct patterns that require clarification"

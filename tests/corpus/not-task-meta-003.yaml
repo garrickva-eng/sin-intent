@@ -1,0 +1,8 @@
+id: not-task-meta-003
+category: not-task-meta
+input: "are you connected to the internet right now?"
+expected: null
+expected_not_task_reason: meta-question
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "introspective capability question; no executable intent"

@@ -1,0 +1,23 @@
+id: clean-task-008
+category: clean-task-explicit-intent
+input: "please compare the two resumes I've attached and highlight the differences"
+expected:
+  task: compare
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [attachment-1, attachment-2]
+  constraints:
+    - key: output
+      value: diff-highlights
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the two resumes I've attached"
+      candidates: [attachment-1, attachment-2]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "attachments referenced but not identified by name; normalizer cannot resolve without file context"

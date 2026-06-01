@@ -1,0 +1,24 @@
+id: implicit-target-011
+category: task-with-implicit-target
+input: "would it be possible to clean up the thing we discussed earlier?"
+expected:
+  task: transform
+  target:
+    type: unknown
+    value: UNRESOLVED
+    candidates: []
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the thing we discussed earlier"
+      candidates: []
+      resolution: PENDING
+    - node: TASK
+      source: "clean up"
+      candidates: [formatting, naming, structure, all]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "target is a back-reference to prior conversation context unavailable in the input; normalizer cannot resolve without retrieval"

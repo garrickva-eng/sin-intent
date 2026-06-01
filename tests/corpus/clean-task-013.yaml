@@ -1,0 +1,23 @@
+id: clean-task-013
+category: clean-task-explicit-intent
+input: "validate the JSON schema against the uploaded file"
+expected:
+  task: validate
+  target:
+    type: data
+    value: UNRESOLVED
+    candidates: [uploaded-file]
+  constraints:
+    - key: format
+      value: JSON-schema
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the uploaded file"
+      candidates: [uploaded-file]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "action and format are clear; the specific uploaded file is not identified"

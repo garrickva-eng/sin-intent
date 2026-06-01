@@ -1,0 +1,27 @@
+id: implicit-target-008
+category: task-with-implicit-target
+input: "format it properly"
+expected:
+  task: transform
+  target:
+    type: unknown
+    value: UNRESOLVED
+    candidates: [active-doc, selection]
+  constraints:
+    - key: degree
+      value: standard
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "it"
+      candidates: [active-doc, selection]
+      resolution: PENDING
+    - node: TASK
+      source: "properly"
+      candidates: [indentation, markdown, prose-style, code-style]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'it' is unresolved and 'properly' is undefined without knowing the target type"

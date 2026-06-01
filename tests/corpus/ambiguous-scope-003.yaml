@@ -1,0 +1,24 @@
+id: ambiguous-scope-003
+category: task-with-ambiguous-scope
+input: "organize my files"
+expected:
+  task: organize
+  target:
+    type: file
+    value: UNRESOLVED
+    candidates: [all-files, recent-files, project-files]
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "my files"
+      candidates: [all-files, recent-files, project-files]
+      resolution: PENDING
+    - node: TASK
+      source: "organize"
+      candidates: [by-date, by-type, by-project, custom-scheme]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "both scope (which files) and method (organization scheme) are undefined"

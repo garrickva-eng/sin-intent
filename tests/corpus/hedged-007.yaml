@@ -1,0 +1,23 @@
+id: hedged-007
+category: task-with-hedging
+input: "I don't know, could you generate some placeholder data or something like that?"
+expected:
+  task: generate
+  target:
+    type: data
+    value: UNRESOLVED
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "placeholder data"
+      candidates: [test-fixtures, mock-json, seed-data]
+      resolution: PENDING
+    - node: TASK
+      source: "or something like that"
+      candidates: [generate, retrieve, transform]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'I don't know' and 'or something' signal user uncertainty about the request itself; format and schema are undefined"

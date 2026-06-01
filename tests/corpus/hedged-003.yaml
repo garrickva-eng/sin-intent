@@ -1,0 +1,27 @@
+id: hedged-003
+category: task-with-hedging
+input: "could you perhaps reorganize the sections a bit?"
+expected:
+  task: organize
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [active-doc, selection]
+  constraints:
+    - key: degree
+      value: minimal
+  modality: suggestion
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the sections"
+      candidates: [active-doc, selection]
+      resolution: PENDING
+    - node: TASK
+      source: "reorganize"
+      candidates: [reorder, merge, split, relabel]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'perhaps' and 'a bit' hedge both commitment and scope; neither the target nor the reorganization method is defined"

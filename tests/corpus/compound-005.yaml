@@ -1,0 +1,23 @@
+id: compound-005
+category: compound-task
+input: "compare the old and new versions of the API, then generate a migration guide"
+expected:
+  task: compare-generate
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [api-v1, api-v2]
+  constraints:
+    - key: output-format
+      value: migration-guide
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the old and new versions of the API"
+      candidates: [api-v1, api-v2]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "output type is specified; which specific API versions to compare must be resolved"

@@ -1,0 +1,24 @@
+id: ambiguous-scope-015
+category: task-with-ambiguous-scope
+input: "do it the other way"
+expected:
+  task: transform
+  target:
+    type: unknown
+    value: UNRESOLVED
+    candidates: []
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "it"
+      candidates: []
+      resolution: PENDING
+    - node: TASK
+      source: "the other way"
+      candidates: []
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "fully context-dependent: target, task, and the alternative approach all require prior conversation context to resolve"

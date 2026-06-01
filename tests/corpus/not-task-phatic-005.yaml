@@ -1,0 +1,8 @@
+id: not-task-phatic-005
+category: not-task-phatic
+input: "nevermind, forget I said anything"
+expected: null
+expected_not_task_reason: phatic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "withdrawal of a prior request; the surface form is a command but the intent is to cancel, not initiate a task"

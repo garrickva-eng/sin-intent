@@ -1,0 +1,24 @@
+id: ambiguous-scope-013
+category: task-with-ambiguous-scope
+input: "add some tests"
+expected:
+  task: generate
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [active-file, active-module, entire-codebase]
+  modality: command
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "some tests"
+      candidates: [active-file, active-module, entire-codebase]
+      resolution: PENDING
+    - node: TASK
+      source: "add"
+      candidates: [unit-tests, integration-tests, e2e-tests, snapshot-tests]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "what to test and what kind of tests are both unspecified"

@@ -1,0 +1,8 @@
+id: not-task-meta-002
+category: not-task-meta
+input: "can you remember things between conversations?"
+expected: null
+expected_not_task_reason: meta-question
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "question about assistant capability, not a task to execute"
