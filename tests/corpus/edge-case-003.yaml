@@ -1,0 +1,8 @@
+id: edge-case-003
+category: edge-case
+input: "🤔"
+expected: null
+expected_not_task_reason: ambiguous
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "single emoji with no accompanying text; treat as ambiguous-minimal phatic"

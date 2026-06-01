@@ -1,0 +1,25 @@
+id: clean-task-001
+category: clean-task-explicit-intent
+input: "summarize this document in 3 bullet points"
+expected:
+  task: summarize
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [active-doc, selection]
+  constraints:
+    - key: format
+      value: bullets
+    - key: max-length
+      value: 3-items
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this document"
+      candidates: [active-doc, selection]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "target reference 'this' has no clear referent"

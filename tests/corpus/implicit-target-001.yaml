@@ -1,0 +1,24 @@
+id: implicit-target-001
+category: task-with-implicit-target
+input: "summarize this for my boss"
+expected:
+  task: summarize
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [active-doc, selection, conversation]
+  constraints:
+    - key: audience
+      value: executive
+    - key: degree
+      value: brief
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this"
+      candidates: [active-doc, selection, conversation]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'this' has no clear referent"

@@ -1,0 +1,21 @@
+id: ambiguous-scope-002
+category: task-with-ambiguous-scope
+input: "make it better"
+expected:
+  task: transform
+  target:
+    type: doc
+    value: UNRESOLVED
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "it"
+      resolution: PENDING
+    - node: TASK
+      source: "better"
+      candidates: [clarity, brevity, accuracy, style, all]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'it' has no referent; 'better' is undefined — both block execution"

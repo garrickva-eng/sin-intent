@@ -1,0 +1,12 @@
+id: clean-task-004
+category: clean-task-explicit-intent
+input: "validate the JSON in the active editor"
+expected:
+  task: validate
+  target:
+    type: data
+    value: ref:active-editor
+  certainty: high
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "fully specified: action, target, target context all explicit"

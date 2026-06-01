@@ -1,0 +1,8 @@
+id: not-task-offtopic-004
+category: not-task-off-topic
+input: "tell me a joke"
+expected: null
+expected_not_task_reason: off-topic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "entertainment request; outside structured-intent scope"

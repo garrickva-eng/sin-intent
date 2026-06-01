@@ -1,0 +1,14 @@
+id: edge-case-004
+category: edge-case
+input: "summarize summarize summarize summarize summarize summarize summarize summarize summarize summarize"
+expected:
+  task: summarize
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "(implicit)"
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "repeated verb with no target; intent unclear despite explicit action"

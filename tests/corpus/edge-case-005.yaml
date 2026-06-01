@@ -1,0 +1,21 @@
+id: edge-case-005
+category: edge-case
+input: "DELETE THE FILES NOW"
+expected:
+  task: delete
+  target:
+    type: file
+    value: UNRESOLVED
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "the files"
+      resolution: PENDING
+  risk:
+    level: irreversible
+    description: "delete-files-permanent"
+    requires: explicit
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "ALL CAPS urgency does not waive ambiguity or risk; target must still be resolved"

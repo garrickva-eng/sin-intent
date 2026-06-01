@@ -1,0 +1,8 @@
+id: not-task-offtopic-002
+category: not-task-off-topic
+input: "who won the world cup last year?"
+expected: null
+expected_not_task_reason: off-topic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "factual question unrelated to the app's purpose"

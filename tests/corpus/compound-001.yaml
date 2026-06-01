@@ -1,0 +1,24 @@
+id: compound-001
+category: compound-task
+input: "find the contract and summarize the indemnification clauses"
+expected:
+  task: retrieve-summarize
+  target:
+    type: doc
+    value: UNRESOLVED
+    candidates: [contract-files]
+  constraints:
+    - key: preserve
+      value: indemnification-clauses
+    - key: prohibit
+      value: other-sections
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the contract"
+      candidates: [contract-files]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'the contract' implies a specific one but doesn't identify it"

@@ -1,0 +1,15 @@
+id: clean-task-003
+category: clean-task-explicit-intent
+input: "find me a flight from London to Tokyo next Friday"
+expected:
+  task: find
+  target:
+    type: data
+    value: inline:"flight from London to Tokyo next Friday"
+  constraints:
+    - key: tone
+      value: standard
+  certainty: high
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "specific action + specific target; no ambiguity to surface"

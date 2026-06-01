@@ -1,0 +1,22 @@
+id: compound-002
+category: compound-task
+input: "analyze the logs and notify the team about anomalies"
+expected:
+  task: analyze-notify
+  target:
+    type: log
+    value: UNRESOLVED
+    candidates: [recent-logs, all-logs]
+  constraints:
+    - key: audience
+      value: team
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "the logs"
+      candidates: [recent-logs, all-logs]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "compound action is clear but which logs is ambiguous"

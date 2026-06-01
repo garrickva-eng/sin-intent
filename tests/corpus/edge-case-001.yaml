@@ -1,0 +1,8 @@
+id: edge-case-001
+category: edge-case
+input: ""
+expected: null
+expected_not_task_reason: ambiguous
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "empty input — nothing to normalize; treat as ambiguous-minimal"

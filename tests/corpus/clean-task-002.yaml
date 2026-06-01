@@ -1,0 +1,23 @@
+id: clean-task-002
+category: clean-task-explicit-intent
+input: "translate this paragraph from English to Spanish"
+expected:
+  task: translate
+  target:
+    type: text
+    value: UNRESOLVED
+    candidates: [selection, clipboard]
+  constraints:
+    - key: tone
+      value: spanish-target
+  modality: command
+  certainty: med
+  ambiguity:
+    - node: TARGET
+      source: "this paragraph"
+      candidates: [selection, clipboard]
+      resolution: PENDING
+expected_ambiguity_count: 1
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "target paragraph not specifically identified"

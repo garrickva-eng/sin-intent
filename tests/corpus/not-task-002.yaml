@@ -1,0 +1,8 @@
+id: not-task-002
+category: not-task-meta
+input: "what can you do?"
+expected: null
+expected_not_task_reason: meta-question
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "capability inquiry; not a task to execute"

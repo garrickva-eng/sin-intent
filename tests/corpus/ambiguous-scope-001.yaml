@@ -1,0 +1,23 @@
+id: ambiguous-scope-001
+category: task-with-ambiguous-scope
+input: "clean up this code"
+expected:
+  task: transform
+  target:
+    type: code
+    value: UNRESOLVED
+    candidates: [active-file, selection]
+  certainty: low
+  ambiguity:
+    - node: TARGET
+      source: "this code"
+      candidates: [active-file, selection]
+      resolution: PENDING
+    - node: TASK
+      source: "clean up"
+      candidates: [formatting, naming, structure, all]
+      resolution: PENDING
+expected_ambiguity_count: 2
+ground_truth:
+  should_surface_ambiguity: true
+  rationale: "'clean up' is vague — could mean formatting, naming, structure, or all"

@@ -1,0 +1,8 @@
+id: not-task-offtopic-003
+category: not-task-off-topic
+input: "I'm thinking of buying a new car"
+expected: null
+expected_not_task_reason: off-topic
+ground_truth:
+  should_surface_ambiguity: false
+  rationale: "personal statement with no action requested"
