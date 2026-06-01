@@ -10,7 +10,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from sin._client import get_client
+from sin._client import call_with_retries, get_client
 from sin.config import get_config
 from sin.exceptions import NormalizerError
 from sin.models import (
@@ -117,12 +117,14 @@ def normalize(text: str, context: Optional[Frame] = None) -> Optional[Frame]:
     messages.append({"role": "user", "content": text})
 
     try:
-        response = client.messages.parse(
-            model=cfg.normalizer_model,
-            max_tokens=2000,
-            system=NORMALIZER_PROMPT,
-            messages=messages,
-            output_format=_NormalizerResult,
+        response = call_with_retries(
+            lambda: client.messages.parse(
+                model=cfg.normalizer_model,
+                max_tokens=2000,
+                system=NORMALIZER_PROMPT,
+                messages=messages,
+                output_format=_NormalizerResult,
+            )
         )
     except Exception as e:  # noqa: BLE001 — wrap any SDK/network error uniformly
         raise NormalizerError(f"Normalizer API call failed: {e}", cause=e) from e

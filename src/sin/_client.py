@@ -1,7 +1,10 @@
 """Anthropic client construction. Loads the API key from .env or the environment."""
 
 import os
+import time
 from pathlib import Path
+
+import anthropic
 
 from sin.config import get_config
 from sin.exceptions import ConfigurationError
@@ -43,6 +46,39 @@ def get_client():  # type: ignore[no-untyped-def]
             "in the project root, or call sin.configure(anthropic_api_key=...)."
         )
 
-    import anthropic
-
     return anthropic.Anthropic(api_key=key)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Transient-error retry — for the structured-output schema-compilation 400s and
+# overloads that the SDK doesn't auto-retry. Used by normalize()/humanize().
+# ─────────────────────────────────────────────────────────────────────────────
+
+_TRANSIENT_MARKERS = ("compil", "timed out", "overloaded", "try again", "temporarily")
+
+
+def _is_transient(e: Exception) -> bool:
+    """True for errors worth retrying — overloads, timeouts, 5xx, and the
+    structured-output schema-compilation 400. NOT auth / permission / balance /
+    genuine bad-request errors, which should fail fast."""
+    if isinstance(e, (anthropic.InternalServerError, anthropic.APITimeoutError, anthropic.APIConnectionError)):
+        return True
+    if isinstance(e, anthropic.APIStatusError):
+        if e.status_code >= 500:
+            return True
+        if e.status_code == 400:
+            msg = (getattr(e, "message", "") or str(e)).lower()
+            return any(m in msg for m in _TRANSIENT_MARKERS)
+    return False
+
+
+def call_with_retries(make_call, tries: int = 4):  # type: ignore[no-untyped-def]
+    """Run an API-invoking callable, retrying transient errors with backoff."""
+    for attempt in range(tries):
+        try:
+            return make_call()
+        except Exception as e:  # noqa: BLE001
+            if attempt < tries - 1 and _is_transient(e):
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
