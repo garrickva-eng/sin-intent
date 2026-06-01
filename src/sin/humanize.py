@@ -9,7 +9,7 @@ Both are single LLM calls that return plain text (no structured output needed).
 
 import json
 
-from sin._client import get_client
+from sin._client import call_with_retries, get_client
 from sin.config import get_config
 from sin.exceptions import HumanizerError
 from sin.models import Frame, ResultFrame
@@ -44,11 +44,13 @@ def humanize_query(frame: Frame) -> str:
     cfg = get_config()
     client = get_client()
     try:
-        response = client.messages.create(
-            model=cfg.humanizer_model,
-            max_tokens=300,
-            system=HUMANIZER_QUERY_PROMPT,
-            messages=[{"role": "user", "content": json.dumps(payload, indent=2)}],
+        response = call_with_retries(
+            lambda: client.messages.create(
+                model=cfg.humanizer_model,
+                max_tokens=300,
+                system=HUMANIZER_QUERY_PROMPT,
+                messages=[{"role": "user", "content": json.dumps(payload, indent=2)}],
+            )
         )
     except Exception as e:  # noqa: BLE001
         raise HumanizerError(f"Humanizer (query) API call failed: {e}", cause=e) from e
@@ -84,11 +86,13 @@ def humanize_result(result: ResultFrame, original: Frame) -> str:
     cfg = get_config()
     client = get_client()
     try:
-        response = client.messages.create(
-            model=cfg.humanizer_model,
-            max_tokens=600,
-            system=HUMANIZER_RESULT_PROMPT,
-            messages=[{"role": "user", "content": json.dumps(payload, default=str, indent=2)}],
+        response = call_with_retries(
+            lambda: client.messages.create(
+                model=cfg.humanizer_model,
+                max_tokens=600,
+                system=HUMANIZER_RESULT_PROMPT,
+                messages=[{"role": "user", "content": json.dumps(payload, default=str, indent=2)}],
+            )
         )
     except Exception as e:  # noqa: BLE001
         raise HumanizerError(f"Humanizer (result) API call failed: {e}", cause=e) from e
